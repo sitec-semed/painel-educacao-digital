@@ -1661,18 +1661,16 @@ let rfGal = null;
 const rfAbrir = (e) => {
   if (!rfGal) { rfGal = document.createElement('div'); rfGal.className = 'pc-gal'; rfGal.hidden = true; rfGal.setAttribute('role', 'dialog'); rfGal.setAttribute('aria-modal', 'true'); document.body.appendChild(rfGal);
     document.addEventListener('keydown', (ev) => { if (rfGal.hidden) return; if (ev.key === 'Escape') rfGal.hidden = true; if (ev.key === 'ArrowRight') rfGal._go(1); if (ev.key === 'ArrowLeft') rfGal._go(-1); }); }
-  const partes = [...new Set(e.fotos.map(f => f.parte))]; let parte = partes[0], i = 0;
-  const lista = () => e.fotos.filter(f => f.parte === parte);
+  let i = 0;
+  const lista = () => e.fotos;
   const draw = () => { rfGal.replaceChildren(); const L = lista(); const f = L[i];
     const top = document.createElement('div'); top.className = 'top'; const h = document.createElement('h3'); h.textContent = e.escola + ' · ' + e.programa + ' · ' + e.operadora;
     const x = document.createElement('button'); x.className = 'x'; x.textContent = 'Fechar ✕'; x.onclick = () => { rfGal.hidden = true; }; top.append(h, x);
-    const tabs = document.createElement('div'); tabs.className = 'tabs';
-    for (const p of partes) { const b = document.createElement('button'); const n = e.fotos.filter(z => z.parte === p).length; b.textContent = p + ' (' + n + ')'; if (p === parte) b.className = 'on'; b.onclick = () => { parte = p; i = 0; draw(); }; tabs.appendChild(b); }
     const st = document.createElement('div'); st.className = 'st'; const pv = document.createElement('button'); pv.className = 'nv'; pv.textContent = '‹'; pv.setAttribute('aria-label', 'Foto anterior'); pv.onclick = () => rfGal._go(-1);
     const nx = document.createElement('button'); nx.className = 'nv'; nx.textContent = '›'; nx.setAttribute('aria-label', 'Próxima foto'); nx.onclick = () => rfGal._go(1); st.append(pv, rfImg(f), nx);
     const cap = document.createElement('div'); cap.className = 'cap'; cap.textContent = f.legenda + ' — ' + (i + 1) + ' de ' + L.length;
     const th = document.createElement('div'); th.className = 'th'; L.forEach((z, k) => { const t = rfImg(z, k === i ? 'on' : ''); t.onclick = () => { i = k; draw(); }; th.appendChild(t); });
-    rfGal.append(top, tabs, st, cap, th); };
+    rfGal.append(top, st, cap, th); };
   rfGal._go = (dlt) => { const L = lista(); i = (i + dlt + L.length) % L.length; draw(); };
   draw(); rfGal.hidden = false; };
 dash.draw('rf-cards', (el) => { el.replaceChildren();
