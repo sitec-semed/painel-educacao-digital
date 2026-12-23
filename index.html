@@ -552,10 +552,6 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
           <div class="pc-card" id="pizza-programa" data-embeddable><h3>Programa</h3><div class="pc-pie" data-draw="p-prog" data-source="fust_pizza_programa"></div></div>
           <div class="pc-card" id="pizza-operadora" data-embeddable><h3>Operadora</h3><div class="pc-pie" data-draw="p-oper" data-source="fust_pizza_operadora"></div></div>
         </div>
-        <div class="pc-tw"><table class="pc-table" data-source="fust_escolas" data-row-key="escola">
-          <thead><tr><th data-field="escola">Escola</th><th data-field="inep">INEP</th><th data-field="modalidade">Modalidade</th><th data-field="programa">Programa</th><th data-field="operadora">Operadora</th><th data-field="situacao">Situação</th><th class="n" data-field="velocidade_mbps">Velocidade (Mbps)</th><th class="n" data-field="ambientes">Ambientes</th><th data-field="padrao">Padrão</th><th class="n" data-field="pontos_acesso">Pontos de acesso</th><th data-field="rack">Rack</th><th data-field="prazo">Prazo de atendimento</th><th class="n" data-field="valor_estimado">Valor estimado da instalação</th></tr></thead>
-          <tbody data-draw="t-escolas"></tbody>
-        </table></div>
       </section>
       <section class="pc-card" id="fust-fotos" data-embeddable>
         <h2>Registro fotográfico</h2>
@@ -589,6 +585,13 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
           <thead><tr><th data-field="pontos_acesso">Pontos de Acesso (PA)</th><th data-field="ambientes">Ambientes Rede Wi-Fi</th><th class="n" data-field="ate_500">Valor de Referência até 500 Mbps</th><th class="n" data-field="acima_500">Valor de Referência acima de 500 Mbps</th></tr></thead>
           <tbody data-draw="t-ref"></tbody></table></div>
         <p class="pc-note" style="margin:6px 0 0">Acima de 15 pontos de acesso: + R$ 5.776,74 por ponto adicional.</p></div>
+      </section>
+      <section class="pc-card" id="escolas-contempladas-tabela" data-embeddable>
+        <h2>Lista das escolas contempladas</h2>
+        <div class="pc-tw"><table class="pc-table" data-source="fust_escolas" data-row-key="escola">
+          <thead><tr><th data-field="escola">Escola</th><th data-field="inep">INEP</th><th data-field="modalidade">Modalidade</th><th data-field="programa">Programa</th><th data-field="operadora">Operadora</th><th data-field="situacao">Situação</th><th class="n" data-field="velocidade_mbps">Velocidade (Mbps)</th><th class="n" data-field="ambientes">Ambientes</th><th data-field="padrao">Padrão</th><th class="n" data-field="pontos_acesso">Pontos de acesso</th><th data-field="rack">Rack</th><th data-field="prazo">Prazo de atendimento</th><th class="n" data-field="valor_estimado">Valor estimado da instalação</th></tr></thead>
+          <tbody data-draw="t-escolas"></tbody>
+        </table></div>
       </section>
   </section>
 
