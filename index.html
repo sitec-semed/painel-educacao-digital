@@ -316,7 +316,8 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .pc-mini4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0 12px}.pc-mini4>div{border:1px solid var(--color-border-line);border-top:4px solid var(--pg);border-radius:8px;padding:8px 10px;background:var(--color-panel)}.pc-mini4>div.r{border-top-color:#C0392B}.pc-mini4>div.y{border-top-color:#F0BA1C}.pc-mini4>div.g{border-top-color:#6AA72D}.pc-mini4 span{display:block;font-size:12px;color:var(--color-text-secondary,#555)}.pc-mini4 b{font-size:20px}
 .pc-tdet>summary{cursor:pointer;list-style:none;font-weight:700;color:var(--pg);padding:8px 10px;background:color-mix(in srgb,var(--pg2) 10%,transparent);border-radius:6px}.pc-tdet>summary::-webkit-details-marker{display:none}.pc-tdet>summary::before{content:'▸ '}.pc-tdet[open]>summary::before{content:'▾ '}.pc-tdet[open]>summary{margin-bottom:8px}
 .pc-table tr.tot td{border-top:2px solid var(--pg)}.pc-tag{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700}.pc-tag.r{background:#F8D7D3;color:#8E2A1F}.pc-tag.y{background:#FCEFC7;color:#7A5A00}.pc-tag.g{background:#DDEFCF;color:#2F5D12}
-@media(max-width:700px){.pc-mini4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pc-mini4.c5{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:700px){.pc-mini4,.pc-mini4.c5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pc-lane-det summary{cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:var(--lc);padding:6px 8px;background:var(--color-panel);border-radius:6px}.pc-lane-det summary::-webkit-details-marker{display:none}.pc-lane-det summary::before{content:'▸ '}.pc-lane-det[open] summary::before{content:'▾ '}.pc-lane-det[open] summary{margin-bottom:5px}
 .pc-lanes.q4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .pc-lk-sem{margin:6px 0 0;font-size:var(--cds-font-size-caption);color:#B23A48}
@@ -492,21 +493,13 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
     <div class="pc-chart" data-draw="pi-g-unidades" data-source="piec_unidades" style="min-height:400px"></div>
   </section>
 
-  <section class="pc-card" id="piec-tabela-unidades">
-    <h2>Detalhe por unidade</h2>
-    <div class="pc-tw">
-      <table class="pc-table" data-source="piec_unidades" data-row-key="unidade">
-        <thead><tr><th data-field="unidade">Unidade</th><th data-field="status">Status</th><th class="n" data-field="capital">Capital</th><th class="n" data-field="custeio">Custeio</th><th class="n" data-field="mao_obra_config">Mão de obra e configuração</th><th class="n" data-field="economia">Economia</th><th class="n" data-field="empenho_arp">Empenho ARP previsto</th></tr></thead>
-        <tbody data-draw="pi-tabela"></tbody>
-      </table>
-    </div>
-  </section>
+
 
 
   <section class="pc-card" id="piec-dados-2027" data-embeddable>
     <h2>PIEC – dados 2027</h2>
     <p class="pc-note">Planos de Aplicação Financeira (PAF) do PIEC – Apoio à Conectividade: planejados em junho de 2026, recurso recebido pelas escolas em novembro de 2026, para uso em 2027. Os valores não incluem o saldo de 2026 que será reprogramado.</p>
-    <div class="pc-mini4"><div><span>Recurso total</span><b>R$ 177.069,00</b></div><div><span>Custeio (internet + instalação/manutenção)</span><b>R$ 120.784,00</b></div><div><span>Capital (equipamentos)</span><b>R$ 56.285,00</b></div><div><span>Unidades com recurso</span><b>52</b></div></div>
+    <div class="pc-mini4 c5"><div><span>Recurso total</span><b>R$ 177.069,00</b></div><div><span>Internet (custeio)</span><b>R$ 93.048,00</b></div><div><span>Instalação, manutenção e softwares (custeio)</span><b>R$ 27.736,00</b></div><div><span>Capital (equipamentos)</span><b>R$ 56.285,00</b></div><div><span>Unidades com recurso</span><b>52</b></div></div>
     <details class="pc-tdet"><summary>Ver a planilha das 52 unidades</summary>
     <div class="pc-tw" style="max-height:560px;overflow:auto"><table class="pc-table">
       <thead><tr><th>Unidade</th><th>INEP</th><th class="n">Internet (custeio)</th><th class="n">Instalação, manutenção e softwares (custeio)</th><th class="n">Custeio total</th><th class="n">Equipamentos (capital)</th><th class="n">Valor disponível</th><th>FUST / Aprender Conectado</th></tr></thead>
@@ -514,6 +507,19 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
     <p class="pc-note" style="margin:6px 0 0">✓ Já atendida na prática (rede e internet funcionando), mas o PAF 2026 não foi atualizado. As unidades sem recurso (extensões e escolas novas) não aparecem.</p>
     </details>
   </section>
+
+  <section class="pc-card" id="piec-tabela-unidades">
+    <h2>Detalhe por unidade</h2>
+    <details class="pc-tdet"><summary>Ver o detalhe das unidades</summary>
+    <div class="pc-tw">
+      <table class="pc-table" data-source="piec_unidades" data-row-key="unidade">
+        <thead><tr><th data-field="unidade">Unidade</th><th data-field="status">Status</th><th class="n" data-field="capital">Capital</th><th class="n" data-field="custeio">Custeio</th><th class="n" data-field="mao_obra_config">Mão de obra e configuração</th><th class="n" data-field="economia">Economia</th><th class="n" data-field="empenho_arp">Empenho ARP previsto</th></tr></thead>
+        <tbody data-draw="pi-tabela"></tbody>
+      </table>
+    </div>
+    </details>
+  </section>
+
 
   <p class="pc-foot">Fonte: planilha "Educação Conectada 2026 – Expansão de Rede" (SITEC/SEMED), pedido de empenho ARP fase 1 e UniFi Site Manager. Mão de obra valorada pela Sugestão SITEC 2026; configuração por estimativa de mercado da SITEC.</p>
 
