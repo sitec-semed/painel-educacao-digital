@@ -332,12 +332,13 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .pc-sim .grp .lb{font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:11px;color:var(--color-fg-muted)}
 .pc-sim .grp label{display:flex;align-items:center;gap:6px;cursor:pointer}
 .pc-sim .grp i{display:inline-block;width:10px;height:10px;border-radius:3px}
-.pc-sim .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.pc-sim .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px}
 .pc-sim .out>div{border-radius:10px;padding:10px 12px;background:#E7F2E4}
 .pc-sim .out>div.cost{background:#04732A;color:#fff}
 .pc-sim .out b{display:block;font-size:24px;line-height:1.15;color:#04732A}
 .pc-sim .out .cost b{color:#fff}
 .pc-sim .out .loc b{font-size:15px;margin-bottom:2px}
+.pc-sim .out>div.fust{background:#FCEFC7}.pc-sim .out .fust b{color:#7A5A00}.pc-sim .lst li.perde{font-weight:600}
 .pc-sim .out span{font-size:var(--cds-font-size-caption);line-height:1.35}
 .pc-sim .lst{margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 12px;font-size:var(--cds-font-size-caption)}
 .pc-sim .lst i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
@@ -767,11 +768,15 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
             <div class="grp"><span class="lb">Rede da escola</span>
               <label><input type="radio" name="sim-rede" value="todas" checked> Todas</label>
               <label><input type="radio" name="sim-rede" value="gerenciada"> Só com rede gerenciada (UniFi)</label></div>
+            <div class="grp"><span class="lb">Fim dos 24 meses do FUST</span>
+              <label><input type="radio" name="sim-fust" value="sim" checked> Incluir as escolas que perdem o FUST/Aprender Conectado até dez/2027</label>
+              <label><input type="radio" name="sim-fust" value="nao"> Só a demanda escolhida</label></div>
             <div class="grp"><span class="lb">Onde fica o sinal</span>
               <label><input type="radio" name="sim-local" value="adm" checked> Área administrativa, sala dos professores e laboratório de informática</label>
               <label><input type="radio" name="sim-local" value="toda"> Escola toda</label></div>
           </div>
           <div class="out" data-draw="sim-out" data-source="levantamento_internet unidades"></div>
+          <p class="pc-note" style="margin:8px 0 0">As 16 escolas que perdem o FUST/Aprender Conectado até dez/2027 não planejaram internet no PIEC 2027 (R$ 0,00 em internet no PAF): depois do prazo, ficam só com o link da Prefeitura. Datas pela instalação registrada no MEC + 24 meses; * prazo previsto. As datas do contrato com a operadora podem ser diferentes.</p>
           <details class="pc-det"><summary>Ver as escolas escolhidas</summary><ul class="lst" data-draw="sim-lst" data-source="levantamento_internet unidades"></ul></details>
           
         </section>
@@ -1624,18 +1629,30 @@ dash.draw('a-tb', pcVal('workspace_contas', 'armazenamento_tb_aprox', I)); dash.
 
 // ---- simulador Conecta Servidor / Conecta Cidadão
 const simLinks = (r) => (r.internet_hoje && r.internet_hoje !== 'Sem link informado') ? r.internet_hoje.split(' + ') : [];
-const simEst = {dem: new Set(['Alta']), rede: 'todas', local: 'adm'}, simValor = 316.33;
+const simEst = {dem: new Set(['Alta']), rede: 'todas', local: 'adm', fust: 'sim'}, simValor = 316.33;
 const simCor = {'Alta': '#B23A48', 'Média': '#E0A800', 'Baixa': '#6AA72D'};
 const simGrupos = new Set(['Link e Wi-Fi juntos', 'Precisam de mais internet', 'FUST da Vivo com reclamação']);
 const simDem = (r) => simGrupos.has(r.grupo) ? 'Alta' : (r.atende === 'Às vezes' || r.atende === 'Não') ? 'Média' : 'Baixa';
+// fim dos 24 meses do FUST / Aprender Conectado (levantamento SITEC pelas datas de instalação do MEC; * = prazo previsto)
+const simFust = new Map([
+  ['EMEI Aprendizes da Infancia','2026-12-16'],['CMEI Juscelino Braz','2026-12-17'],['CMEI Sinhazinha','2026-12-19'],['CMEI Profª Izilda Nunes Bispo','2026-12-20'],['CMEI Profª Juracy Fonseca da Silva','2026-12-20'],
+  ['Escola Jaime de Ferreira Junior','2027-02-12'],['Escola Dartnis José da Silva','2027-02-18'],['Escola Marcos Antônio Monteiro Mascarenhas','2027-02-25'],['Esc. Mun. Profº Celina de Souza Amaral','2027-08-27'],
+  ['EMEI José Garcia de Souza','2027-09-18'],['Esc. Mun. Antônio Evaristo de Moraes','2027-10-21'],['CMEI Thaís de Souza Ribeiro','2027-10-22'],['Esc. Mun. Senador Canedo','2027-11-06'],['Esc. Mun. Dr. José Carneiro','2027-11-06'],
+  ['Esc. Mun. Benedito Rodrigues de Moraes','2027-11-08'],['Esc. Mun. Aracy Amaral','2027-11-10'],
+  ['Esc. Mun. Alexandre Pereira Lima','2028-09-30*'],['Esc. Mun. João Soares da Silva','2028-09-30*'],['Esc. Mun. Deoclides Alves dos Santos','2028-09-30*'],['Esc. Mun. Irma Catarina Jardim Miranda','2028-09-30*'],['Esc. Mun. Pr. Albino Gonçalves Boaventura','2028-10-31*']]);
+const simFim = (u) => { const v = simFust.get(u); return v ? {iso: v.slice(0, 10), prev: v.endsWith('*')} : null; };
+const simFimTxt = (f) => f.iso.slice(8, 10) + '/' + f.iso.slice(5, 7) + '/' + f.iso.slice(0, 4) + (f.prev ? '*' : '');
+const simPerde = (r) => { const f = simFim(r.unidade); return !!f && f.iso <= '2027-12-31'; };
 const simLista = () => {
   const d = dash.data('levantamento_internet'), du = dash.data('unidades'); if (d.status !== 'ok' || du.status !== 'ok') return null;
   const g = new Map(du.data.map(u => [u.unidade, u.gerenciamento]));
   return d.data.map(r => ({...r, demanda: simDem(r), gerenciada: (g.get(r.unidade) || '') !== 'Sem gerenciamento' && !!g.get(r.unidade)}))
-    .filter(r => simEst.dem.has(r.demanda) && (simEst.rede === 'todas' || r.gerenciada));
+    .map(r => ({...r, perde: simPerde(r)}))
+    .filter(r => (simEst.dem.has(r.demanda) || (simEst.fust === 'sim' && r.perde)) && (simEst.rede === 'todas' || r.gerenciada));
 };
 document.querySelectorAll('[data-sim-dem]').forEach(c => c.addEventListener('change', () => { c.checked ? simEst.dem.add(c.dataset.simDem) : simEst.dem.delete(c.dataset.simDem); dash.draw('sim-out'); dash.draw('sim-lst'); }));
 document.querySelectorAll('input[name="sim-rede"]').forEach(c => c.addEventListener('change', () => { simEst.rede = c.value; dash.draw('sim-out'); dash.draw('sim-lst'); }));
+document.querySelectorAll('input[name="sim-fust"]').forEach(c => c.addEventListener('change', () => { simEst.fust = c.value; dash.draw('sim-out'); dash.draw('sim-lst'); }));
 document.querySelectorAll('input[name="sim-local"]').forEach(c => c.addEventListener('change', () => { simEst.local = c.value; dash.draw('sim-out'); }));
 dash.draw('sim-out', (el) => {
   const l = simLista(); if (!l) return pcFail(el, dash.data('levantamento_internet')); el.replaceChildren();
@@ -1646,6 +1663,8 @@ dash.draw('sim-out', (el) => {
   box('≈ ' + I(alAp), 'alunos (aproximado; cerca de 25 mil na rede toda)');
   box(I(d3.sum(l, r => +r.servidores || 0)), 'servidores (efetivos, comissionados, contratados e terceirizados)');
   box(I(d3.sum(l, r => +r.chromebooks || 0)), 'Chromebooks (laboratório e professores)');
+  const np = l.filter(r => r.perde).length, nx = l.filter(r => r.perde && !simEst.dem.has(r.demanda)).length;
+  box(I(np), (np === 1 ? 'escola perde' : 'escolas perdem') + ' o FUST/Aprender Conectado até dez/2027' + (nx ? ' (' + I(nx) + ' fora da demanda escolhida)' : ''), 'fust');
   box(R(n * simValor), 'por mês', 'cost');
   box(R(n * simValor * 12), 'por ano', 'cost');
   box(simEst.local === 'adm' ? 'Área administrativa, sala dos professores e laboratório' : 'Escola toda', simEst.local === 'adm' ? 'redes separadas: Conecta Servidor, Conecta Cidadão e uma rede para os Chromebooks' : 'mais cobertura; exige mais access points e separar a rede dos alunos', 'loc');
@@ -1654,7 +1673,8 @@ dash.draw('sim-lst', (ul) => {
   const l = simLista(); ul.replaceChildren(); if (!l) return;
   for (const r of l.sort((a, b) => ['Alta', 'Média', 'Baixa'].indexOf(a.demanda) - ['Alta', 'Média', 'Baixa'].indexOf(b.demanda) || b.alunos - a.alunos)) {
     const li = document.createElement('li'); const i = document.createElement('i'); i.style.background = simCor[r.demanda];
-    li.append(i, document.createTextNode(lvNome(r.unidade) + ' – ' + I(+r.alunos) + ' alunos · ' + I(+r.servidores || 0) + ' servidores · ' + I(+r.chromebooks || 0) + ' Chromebooks · ' + r.internet_hoje + (r.gerenciada ? '' : ' · sem rede gerenciada'))); ul.appendChild(li); }
+    const f = simFim(r.unidade), ft = f ? (f.iso <= '2026-12-31' ? ' · FUST encerrado em ' + simFimTxt(f) : ' · FUST termina em ' + simFimTxt(f)) : '';
+    li.append(i, document.createTextNode(lvNome(r.unidade) + ' – ' + I(+r.alunos) + ' alunos · ' + I(+r.servidores || 0) + ' servidores · ' + I(+r.chromebooks || 0) + ' Chromebooks · ' + r.internet_hoje + ft + (r.gerenciada ? '' : ' · sem rede gerenciada'))); if (r.perde) li.classList.add('perde'); ul.appendChild(li); }
 });
 
 // celular: manter a aba escolhida visível na faixa de abas
