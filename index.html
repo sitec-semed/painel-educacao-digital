@@ -357,6 +357,7 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .pc-sim .out b{display:block;font-size:24px;line-height:1.15;color:#04732A}
 .pc-sim .out .cost b{color:#fff}
 .pc-sim .out .loc b{font-size:15px;margin-bottom:2px}
+.pc-sim .out>div.vazio{grid-column:1/-1;background:#F6F8F5;color:var(--color-fg-muted);font-size:13px}
 .pc-sim .out>div.fust{background:#FCEFC7}.pc-sim .out .fust b{color:#7A5A00}.pc-sim .lst li.perde{font-weight:600}
 .pc-sim .out span{font-size:var(--cds-font-size-caption);line-height:1.35}
 .pc-sim .lst{margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 12px;font-size:var(--cds-font-size-caption)}
@@ -1725,6 +1726,7 @@ const simPerde = (r) => { const f = simFim(r.unidade); return !!f && f.iso <= '2
 const simLista = () => {
   const d = dash.data('levantamento_internet'), du = dash.data('unidades'); if (d.status !== 'ok' || du.status !== 'ok') return null;
   const g = new Map(du.data.map(u => [u.unidade, u.gerenciamento]));
+  if (!simEst.dem.size) return [];
   return d.data.map(r => ({...r, demanda: simDem(r), gerenciada: (g.get(r.unidade) || '') !== 'Sem gerenciamento' && !!g.get(r.unidade)}))
     .map(r => ({...r, perde: simPerde(r)}))
     .filter(r => (simEst.dem.has(r.demanda) || (simEst.fust === 'sim' && r.perde)) && (simEst.rede === 'todas' || r.gerenciada));
@@ -1735,6 +1737,7 @@ document.querySelectorAll('input[name="sim-fust"]').forEach(c => c.addEventListe
 document.querySelectorAll('input[name="sim-local"]').forEach(c => c.addEventListener('change', () => { simEst.local = c.value; dash.draw('sim-out'); }));
 dash.draw('sim-out', (el) => {
   const l = simLista(); if (!l) return pcFail(el, dash.data('levantamento_internet')); el.replaceChildren();
+  if (!l.length) { const d = document.createElement('div'); d.className = 'vazio'; d.textContent = simEst.dem.size ? 'Nenhuma escola com esses filtros.' : 'Marque ao menos uma demanda (Alta, Média ou Baixa) para ver as escolas e os valores.'; el.appendChild(d); return; }
   const n = l.length, al = d3.sum(l, r => +r.alunos), eq = l.filter(r => !r.gerenciada).length;
   const box = (v, t, c) => { const d = document.createElement('div'); if (c) d.className = c; const b = document.createElement('b'); b.textContent = v; const s = document.createElement('span'); s.textContent = t; d.append(b, s); el.appendChild(d); };
   box(I(n), n === 1 ? 'escola escolhida' : 'escolas escolhidas');
