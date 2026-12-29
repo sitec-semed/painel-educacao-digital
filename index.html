@@ -336,8 +336,16 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
 .pc-pl .pl-meta dt{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--color-fg-muted)}.pc-pl .pl-meta dd{margin:0;font-size:12px;line-height:1.35}
 .pl-k>div{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.18)!important;border-top:4px solid #C8E39A!important}.pl-k>div.r{border-top-color:#F0BA1C!important}.pl-k span{color:rgba(255,255,255,.85)!important}.pl-k b{color:#fff}.pl-k .r b{color:#F0BA1C}
 .pc-tl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.pc-tl>div{border-radius:8px;padding:10px 12px;background:color-mix(in srgb,var(--pg2) 8%,transparent);border-left:4px solid #04732A}.pc-tl b{color:#04732A}.pc-tl ul{margin:6px 0 0;padding-left:16px;font-size:12.5px;line-height:1.45}
+@media(max-width:1100px){.pc-pls>.pc-pl:last-child{grid-column:auto}.pc-pls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:1100px){.pc-pls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:800px){.pc-pls,.pc-tl{grid-template-columns:1fr}.pc-pl .pl-meta{grid-template-columns:1fr}}
+.pc-pl{padding:0;overflow:hidden;border-top:none}.pc-pl .pl-hero{display:block;width:100%;height:118px}.pc-pl .pl-body{padding:12px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.pc-pl .pl-eq b{display:block;font-size:11px;text-transform:uppercase;color:var(--color-fg-muted);margin-bottom:4px}.pc-pl .pl-eq div{display:flex;flex-wrap:wrap;gap:4px}.pc-pl .pl-eq span{font-size:11.5px;padding:2px 8px;border-radius:10px;background:color-mix(in srgb,var(--plc) 14%,transparent);color:#1F3B2A;border:1px solid color-mix(in srgb,var(--plc) 35%,transparent)}
+.pc-pl .pl-un{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:5px}.pc-pl .pl-un li{border-left:4px solid #6AA72D;background:#F6F8F5;border-radius:5px;padding:4px 7px;font-size:11.5px;line-height:1.3}.pc-pl .pl-un li b{display:block;font-size:12px}.pc-pl .pl-un li span{color:var(--color-fg-muted)}
+.pc-pl .pl-un li.b{border-left-color:#3D85C6}.pc-pl .pl-un li.y{border-left-color:#F0BA1C}.pc-pl .pl-un li.o{border-left-color:#E07A1F}.pc-pl .pl-ti{grid-template-columns:1fr}
+.pc-pl .pl-leg{margin:0;font-size:11px;color:var(--color-fg-muted)}.pc-pl .pl-leg i{display:inline-block;width:9px;height:9px;border-radius:2px;margin:0 3px 0 8px;background:#6AA72D}.pc-pl .pl-leg i:first-child{margin-left:0}.pc-pl .pl-leg i.b{background:#3D85C6}.pc-pl .pl-leg i.y{background:#F0BA1C}.pc-pl .pl-leg i.o{background:#E07A1F}
+.pc-pl .pl-cur{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.pc-pl .pl-cur div{background:#FFF4E5;border-radius:6px;padding:5px 7px;text-align:center}.pc-pl .pl-cur b{display:block;color:#B35C00;font-size:15px}.pc-pl .pl-cur span{font-size:10.5px;color:#5A4630}
+.pl-k>div{border-top-color:#F0BA1C!important}.pl-k b{color:#F0BA1C!important}
 .pc-lane-det summary{cursor:pointer;list-style:none;font-size:13px;font-weight:700;color:var(--lc);padding:6px 8px;background:var(--color-panel);border-radius:6px}.pc-lane-det summary::-webkit-details-marker{display:none}.pc-lane-det summary::before{content:'▸ '}.pc-lane-det[open] summary::before{content:'▾ '}.pc-lane-det[open] summary{margin-bottom:5px}
 .pc-lanes.q4{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
 .pc-lk-sem{margin:6px 0 0;font-size:var(--cds-font-size-caption);color:#B23A48}
@@ -845,74 +853,261 @@ html,body{margin:0;background:var(--color-bg);color:var(--color-fg);font-family:
     <section class="pc-sec" id="planejamento-sec">
       <section class="pc-econ" id="plan-destaque" data-embeddable>
         <h2>Planejamento 2027 – Educação Digital</h2>
-        <p class="pc-note">Prioridades montadas a partir das demandas reunidas neste painel: fim dos 24 meses do FUST, PIEC 2027, expansão de rede, levantamento das unidades, Chromebooks, Google Workspace, formação, robótica e o sistema IPM. É uma proposta para validar com a SEMED e a SITEC.</p>
-        <div class="pc-mini4 c5 pl-k"><div class="r"><span>Escolas que perdem o FUST até dez/2027</span><b>16</b></div><div><span>Recurso PIEC 2027 nas escolas</span><b>R$ 177.069</b></div><div><span>Unidades da expansão de rede ainda sem instalação</span><b>20</b></div><div><span>Escolas aguardando o FUST</span><b>16</b></div><div><span>Professores que entraram na conta Google no último mês</span><b>48%</b></div></div>
+        <p class="pc-note">Prioridades montadas a partir das demandas reunidas neste painel: sistema IPM, fim dos 24 meses do FUST, PIEC 2027, expansão de rede, Chromebooks e Google Workspace, formação, ponto focal, tempo integral, robótica e EJA. É uma proposta para validar com a SEMED e a SITEC.</p>
+        <div class="pc-mini4 c5 pl-k"><div class="r"><span>Escolas que perdem o FUST até dez/2027</span><b>16</b></div><div><span>Recurso PIEC 2027 nas escolas</span><b>R$ 177.069</b></div><div><span>Unidades da expansão de rede ainda sem instalação</span><b>20</b></div><div><span>Unidades com movimento em robótica</span><b>10</b></div><div><span>Escolas com EJA</span><b>8</b></div></div>
       </section>
       <h2 style="margin:var(--cds-gap-lg) 0 8px">Blocos do planejamento</h2>
       <div class="pc-pls">
-      <article class="pc-pl" style="--plc:#D9A400" id="plan-bloco-1" data-embeddable>
-        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r="1.2" fill="#fff"/></svg></span><div><span class="pl-tema">Bloco 1 · FUST e internet</span><h3>Internet nas escolas que perdem o FUST</h3></div></div>
-        <p class="pl-why"><b>Por quê:</b> 16 escolas terminam os 24 meses de internet gratuita até dez/2027 (5 já encerraram em dez/2026) e todas planejaram R$ 0,00 de internet no PIEC 2027. Depois do prazo, ficam só com o link da Prefeitura.</p>
-        <ul class="pl-acoes"><li>Confirmar com Vivo, Claro e Unica a data real de fim de cada contrato (há diferença entre a data do MEC e a do contrato).</li><li>Priorizar as 5 escolas da Vivo já encerradas: Aprendizes, Jucelino, Sinhazinha, Izilda e Juracy.</li><li>Definir a solução por escola: Conecta Servidor, reforço do link da Prefeitura ou internet com recurso do PDDE.</li><li>Usar o simulador como referência de custo: cerca de R$ 98,7 mil por ano para 26 escolas (demanda Alta + fim do FUST).</li></ul>
-        <dl class="pl-meta"><div><dt>Quando</dt><dd>Jan/2027 (Vivo e Aprender Conectado de fevereiro); ago–nov/2027 (Claro)</dd></div><div><dt>Quem</dt><dd>SITEC, SEMED e unidades</dd></div><div><dt>Indicador</dt><dd>Nenhuma escola sem segundo link após o fim do FUST</dd></div></dl>
-      </article>
-      <article class="pc-pl" style="--plc:#04732A" id="plan-bloco-2" data-embeddable>
-        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c0-1.2-1.2-2-2.8-2s-2.8.8-2.8 2.1c0 1.4 1.4 1.8 2.8 2.1s2.8.8 2.8 2.2-1.2 2.2-2.8 2.2-2.8-.8-2.8-2M12 5.5v1.7M12 16.8v1.7"/></svg></span><div><span class="pl-tema">Bloco 2 · PDDE – recurso na escola</span><h3>Execução do PIEC 2027</h3></div></div>
-        <p class="pl-why"><b>Por quê:</b> O PIEC 2027 soma R$ 177.069 nas 52 unidades: R$ 93.048 de internet, R$ 27.736 de instalação e manutenção e R$ 56.285 de equipamentos. O PAF está em análise no MEC e 6 escolas já atendidas na prática não foram atualizadas.</p>
-        <ul class="pl-acoes"><li>Acompanhar a análise dos PAF no MEC e a liberação para as escolas.</li><li>Rever a internet do PIEC nas escolas que já têm FUST até 2028 (Alexandre, João Soares, Irmã Catarina, Pastor Albino, Benedita): até R$ 13,8 mil que podem ir para outra necessidade.</li><li>Orientar a reprogramação do saldo de 2026 (capital, custeio e rendimento) junto com a Prestação de Contas.</li><li>Validar orçamentos e itens comprados no padrão da ata (UniFi).</li></ul>
-        <dl class="pl-meta"><div><dt>Quando</dt><dd>1º semestre de 2027</dd></div><div><dt>Quem</dt><dd>Unidades, Prestação de Contas e SITEC</dd></div><div><dt>Indicador</dt><dd>Recurso executado sem sobreposição de internet</dd></div></dl>
-      </article>
-      <article class="pc-pl" style="--plc:#6AA72D" id="plan-bloco-3" data-embeddable>
-        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="5" rx="1"/><rect x="2.5" y="16.5" width="6" height="5" rx="1"/><rect x="15.5" y="16.5" width="6" height="5" rx="1"/><path d="M12 7.5v4.5M5.5 16.5V12h13v4.5"/></svg></span><div><span class="pl-tema">Bloco 3 · Rede das unidades</span><h3>Concluir a expansão de rede do PIEC</h3></div></div>
-        <p class="pl-why"><b>Por quê:</b> Das 31 unidades da expansão, 11 estão instaladas, 14 compradas aguardando instalação, 2 aguardando entrega, 1 aguardando a compra do custeio e 3 sem validação (Walter Ferreira, Juracy e José Garcia). A rede gerenciada pela UniFi passa de 11 para 28 escolas.</p>
-        <ul class="pl-acoes"><li>Fechar a validação de fornecedores e valores das 3 unidades pendentes.</li><li>Montar o cronograma de instalação das 14 unidades com itens comprados (equipe SITEC / Manutenção escolar).</li><li>Conferir a entrega dos itens na EMEI Antônia e na Escola José Carneiro.</li><li>Cadastrar cada unidade instalada na UniFi Site Manager.</li></ul>
-        <dl class="pl-meta"><div><dt>Quando</dt><dd>Fev a jun/2027</dd></div><div><dt>Quem</dt><dd>SITEC, Manutenção escolar e unidades</dd></div><div><dt>Indicador</dt><dd>Cobertura gerenciada de 19,6% para 50% das unidades</dd></div></dl>
-      </article>
-      <article class="pc-pl" style="--plc:#2A9D8F" id="plan-bloco-4" data-embeddable>
-        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10v11M8.5 21h7"/><circle cx="12" cy="8" r="2"/><path d="M7.8 3.8a6 6 0 0 0 0 8.4M16.2 3.8a6 6 0 0 1 0 8.4M5 1.5a9.5 9.5 0 0 0 0 13M19 1.5a9.5 9.5 0 0 1 0 13"/></svg></span><div><span class="pl-tema">Bloco 4 · FUST e internet</span><h3>FUST 2025 e escolas aguardando</h3></div></div>
-        <p class="pl-why"><b>Por quê:</b> 16 escolas aguardam a instalação do FUST, entre elas a E.M. Elias Rocha Ribeiro, que ainda não foi contemplada. Quando a operadora chega, a SITEC precisa articular a distribuição da rede com a empresa.</p>
-        <ul class="pl-acoes"><li>Acompanhar com as operadoras o cronograma de cada escola aguardando.</li><li>Enviar a planta das unidades e acompanhar a visita técnica e a proposta de rede.</li><li>Registrar a data de instalação de cada escola para calcular o fim dos 24 meses.</li><li>Atualizar o painel e a planilha a cada nova instalação.</li></ul>
-        <dl class="pl-meta"><div><dt>Quando</dt><dd>Ao longo de 2027</dd></div><div><dt>Quem</dt><dd>SITEC, SEMED e operadoras</dd></div><div><dt>Indicador</dt><dd>Escolas aguardando instaladas e com data registrada</dd></div></dl>
-      </article>
-      <article class="pc-pl" style="--plc:#E07A1F" id="plan-bloco-5" data-embeddable>
-        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V16M9 20v-7M14 20V9M19 20V4"/></svg></span><div><span class="pl-tema">Bloco 5 · Levantamento das unidades</span><h3>Qualidade da internet e Wi-Fi nas salas</h3></div></div>
-        <p class="pl-why"><b>Por quê:</b> No levantamento, 20 das 56 unidades disseram que a internet atende só às vezes, 35 têm Wi-Fi em parte das salas e 9 em nenhuma. 6 pediram link e Wi-Fi juntos e 3 precisam de mais internet.</p>
-        <ul class="pl-acoes"><li>Medir a velocidade do link da Prefeitura em cada unidade (dado que ainda falta).</li><li>Priorizar as unidades sem Wi-Fi nas salas na próxima fase de expansão.</li><li>Levantar quanto cada escola já paga de internet pelo PDDE.</li><li>Revisar as unidades a cada semestre com novo levantamento.</li></ul>
-        <dl class="pl-meta"><div><dt>Quando</dt><dd>1º trimestre (medição) e 2º semestre (nova fase)</dd></div><div><dt>Quem</dt><dd>SITEC e unidades</dd></div><div><dt>Indicador</dt><dd>Menos unidades com "às vezes" no próximo levantamento</dd></div></dl>
-      </article>
-      <article class="pc-pl" style="--plc:#3D85C6" id="plan-bloco-6" data-embeddable>
-        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/><path d="M9.5 10l1.8 1.8 3.4-3.4"/></svg></span><div><span class="pl-tema">Bloco 6 · Equipamentos e segurança</span><h3>Chromebooks e contas do Google Workspace</h3></div></div>
-        <p class="pl-why"><b>Por quê:</b> A rede tem 5.300 Chromebooks e 46 gabinetes ociosos. No Workspace, são 40.556 contas ativas, mas cerca de 2.344 pessoas entram por mês, 8.117 contas estão suspensas e 143.600 arquivos estão compartilhados fora da rede.</p>
-        <ul class="pl-acoes"><li>Auditoria de contas: suspender contas sem uso, de ex-alunos e de servidores desligados.</li><li>Revisar as políticas das contas de alunos (compartilhamento externo, SafeSearch, YouTube restrito).</li><li>Redistribuir os gabinetes ociosos.</li><li>Ligar na rede os Chromebooks desatualizados e conferir os que não recebem as políticas.</li></ul>
-        <dl class="pl-meta"><div><dt>Quando</dt><dd>Jan/fev (antes do ano letivo)</dd></div><div><dt>Quem</dt><dd>SITEC</dd></div><div><dt>Indicador</dt><dd>Menos contas sem uso e menos arquivos expostos</dd></div></dl>
-      </article>
-      <article class="pc-pl" style="--plc:#7B4FA0" id="plan-bloco-7" data-embeddable>
-        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.4 2.7 3 6 3s6-1.6 6-3v-5"/><path d="M22 9v5"/></svg></span><div><span class="pl-tema">Bloco 7 · Formação de professores</span><h3>Formação para uso de tecnologia</h3></div></div>
-        <p class="pl-why"><b>Por quê:</b> O uso dos Chromebooks vai de menos de 10% a mais de 85% entre as escolas e 48% dos professores entraram na conta Google no último mês. O Sala de Aula tem cerca de 125 usuários por semana, e só 409 das 48.673 contas usaram o Gemini em 90 dias.</p>
-        <ul class="pl-acoes"><li>Criar a rede de pontos focais de tecnologia: um por unidade, com contato direto com a SITEC.</li><li>Trilha de formação em Chromebook, Google Sala de Aula, Gemini, NotebookLM, Documentos, Planilhas e Apresentações.</li><li>Começar pelas escolas que menos usam os laboratórios móveis.</li><li>Formação em parceria com a Escola de Qualificação Professor Jaime Ferreira e a SEMED.</li></ul>
-        <dl class="pl-meta"><div><dt>Quando</dt><dd>Fev a nov/2027, por etapas</dd></div><div><dt>Quem</dt><dd>SITEC, SEMED e Escola de Qualificação</dd></div><div><dt>Indicador</dt><dd>Mais escolas usando os Chromebooks e mais professores ativos</dd></div></dl>
-      </article>
-      <article class="pc-pl" style="--plc:#C2185B" id="plan-bloco-8" data-embeddable>
-        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><circle cx="9.3" cy="13" r="1.3" fill="#fff"/><circle cx="14.7" cy="13" r="1.3" fill="#fff"/><path d="M9.5 16.5h5M2.5 12v3M21.5 12v3"/></svg></span><div><span class="pl-tema">Bloco 8 · Inovação pedagógica</span><h3>Robótica educacional</h3></div></div>
-        <p class="pl-why"><b>Por quê:</b> A SITEC articula com o Governo de Goiás o Laboratório de Robótica e Programação START. A expansão do tempo integral (como na Escola Deoclides) abre espaço para oficinas de robótica e programação.</p>
-        <ul class="pl-acoes"><li>Mapear as escolas interessadas e as que já têm laboratório ou espaço para robótica.</li><li>Alinhar com o Governo de Goiás o cronograma do START e as escolas atendidas.</li><li>Formar professores multiplicadores em robótica e programação.</li><li>Incluir a robótica nas oficinas do tempo integral.</li></ul>
-        <dl class="pl-meta"><div><dt>Quando</dt><dd>1º semestre (mapeamento) e 2º semestre (oficinas)</dd></div><div><dt>Quem</dt><dd>SITEC, SEMED e Governo de Goiás</dd></div><div><dt>Indicador</dt><dd>Escolas com oficinas de robótica em funcionamento</dd></div></dl>
-      </article>
-      <article class="pc-pl" style="--plc:#0B4F2C" id="plan-bloco-9" data-embeddable>
-        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3.5" width="18" height="13" rx="1.5"/><path d="M8 20.5h8M12 16.5v4"/><path d="M7 8h4M7 11.5h7"/><circle cx="16.5" cy="9" r="2"/></svg></span><div><span class="pl-tema">Bloco 9 · Gestão – Prefeitura e Educação</span><h3>Implantação e treinamento do sistema IPM</h3></div></div>
+      <article class="pc-pl" style="--plc:#0B6E4F" id="plan-bloco-1" data-embeddable>
+        <svg class="pl-hero" viewBox="0 0 400 118" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Jan/2027 formação no recesso escolar Gemul → sistema IPM">
+<defs><linearGradient id="plg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0B6E4F"/><stop offset="1" stop-color="#0B4F2C"/></linearGradient></defs>
+<rect width="400" height="118" fill="url(#plg1)"/>
+<circle cx="330" cy="58" r="74" fill="#fff" opacity=".07"/><circle cx="388" cy="6" r="34" fill="#fff" opacity=".06"/><circle cx="250" cy="120" r="30" fill="#F0BA1C" opacity=".18"/>
+<g fill="#fff" opacity=".18"><circle cx="20" cy="104" r="2"/><circle cx="32" cy="104" r="2"/><circle cx="44" cy="104" r="2"/><circle cx="20" cy="112" r="2"/><circle cx="32" cy="112" r="2"/><circle cx="44" cy="112" r="2"/></g>
+<g transform="translate(290,14) scale(3.7)" opacity="1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="3" y="3.5" width="18" height="13" rx="1.5"/><path d="M8 20.5h8M12 16.5v4"/><path d="M7 8h4M7 11.5h7"/><circle cx="16.5" cy="9" r="2"/></g><g transform="translate(252,64) scale(1.3)" opacity="0.85" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20l4-4 4 4"/><path d="M7 9h6M7 12h4"/></g><g transform="translate(252,18) scale(1.3)" opacity="0.7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="7" r="3"/><path d="M6.5 20c0-3.2 2.5-5.6 5.5-5.6s5.5 2.4 5.5 5.6"/><circle cx="4.5" cy="10" r="1.8"/><circle cx="19.5" cy="10" r="1.8"/><path d="M2 17c.3-1.7 1.3-2.8 2.5-2.8M22 17c-.3-1.7-1.3-2.8-2.5-2.8"/></g>
+<rect x="18" y="16" width="34" height="4" rx="2" fill="#F0BA1C"/>
+<text x="18" y="58" fill="#fff" font-size="32" font-weight="800">Jan/2027</text>
+<text x="18" y="78" fill="#fff" font-size="12.5" opacity=".95">formação no recesso escolar</text>
+<text x="18" y="94" fill="#fff" font-size="12.5" opacity=".95">Gemul → sistema IPM</text>
+</svg>
+        <div class="pl-body">
+        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="3" y="3.5" width="18" height="13" rx="1.5"/><path d="M8 20.5h8M12 16.5v4"/><path d="M7 8h4M7 11.5h7"/><circle cx="16.5" cy="9" r="2"/></svg></span><div><span class="pl-tema">Bloco 1 · Gestão – Prefeitura e Educação</span><h3>Implantação e treinamento do sistema IPM</h3></div></div>
         <p class="pl-why"><b>Por quê:</b> A Prefeitura implanta o sistema da IPM, que substitui o Gemul na Educação. Os módulos administrativo, financeiro, gestão de pessoas e gestão de processos exigem formação das equipes.</p>
-        <ul class="pl-acoes"><li>Formação inicial no recesso escolar de janeiro (até 15/01), com Chromebooks da Escola Maria Faleiro.</li><li>Migração dos dados do Gemul e regras da Educação (matrícula, modulação do tempo integral).</li><li>Treinar as secretarias das escolas e as equipes da SEMED e da Prefeitura.</li><li>Suporte de implantação e canal de dúvidas com a IPM.</li></ul>
-        <dl class="pl-meta"><div><dt>Quando</dt><dd>Jan/2027 (formação) e 1º semestre (implantação)</dd></div><div><dt>Quem</dt><dd>SITEC, SEMED, Prefeitura e IPM</dd></div><div><dt>Indicador</dt><dd>Equipes treinadas e Gemul desativado na Educação</dd></div></dl>
+        <ul class="pl-acoes"><li>Formação inicial no recesso escolar de janeiro (até 15/01), com Chromebooks da Escola Maria Faleiro.</li><li>Migração dos dados do Gemul e das regras da Educação (matrícula, modulação do tempo integral).</li><li>Treinar as secretarias das escolas e as equipes da SEMED e da Prefeitura.</li><li>Suporte de implantação e canal de dúvidas com a IPM.</li></ul>
+        <div class="pl-eq"><b>Equipes envolvidas</b><div><span>SITEC – Coord. de Educação Digital</span><span>SEMED</span><span>Secretarias das escolas</span><span>Prefeitura</span><span>IPM</span></div></div>
+        <dl class="pl-meta"><div><dt>Quando</dt><dd>Jan/2027 (formação) e 1º semestre (implantação)</dd></div><div><dt>Indicador</dt><dd>Equipes treinadas e Gemul desativado na Educação</dd></div></dl>
+        </div>
+      </article>
+      <article class="pc-pl" style="--plc:#D9A400" id="plan-bloco-2" data-embeddable>
+        <svg class="pl-hero" viewBox="0 0 400 118" preserveAspectRatio="xMidYMid slice" role="img" aria-label="16 escolas perdem o FUST até dez/2027 5 já encerraram em dez/2026">
+<defs><linearGradient id="plg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9A400"/><stop offset="1" stop-color="#0B4F2C"/></linearGradient></defs>
+<rect width="400" height="118" fill="url(#plg2)"/>
+<circle cx="330" cy="58" r="74" fill="#fff" opacity=".07"/><circle cx="388" cy="6" r="34" fill="#fff" opacity=".06"/><circle cx="250" cy="120" r="30" fill="#F0BA1C" opacity=".18"/>
+<g fill="#fff" opacity=".18"><circle cx="20" cy="104" r="2"/><circle cx="32" cy="104" r="2"/><circle cx="44" cy="104" r="2"/><circle cx="20" cy="112" r="2"/><circle cx="32" cy="112" r="2"/><circle cx="44" cy="112" r="2"/></g>
+<g transform="translate(290,14) scale(3.7)" opacity="1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 10l9-6 9 6"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/><path d="M12 4V1.5l3 1-3 1"/></g><g transform="translate(252,20) scale(1.3)" opacity="0.9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r="1.2" fill="#fff"/></g><g transform="translate(252,70) scale(1.3)" opacity="0.8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+<rect x="18" y="16" width="34" height="4" rx="2" fill="#F0BA1C"/>
+<text x="18" y="58" fill="#fff" font-size="32" font-weight="800">16 escolas</text>
+<text x="18" y="78" fill="#fff" font-size="12.5" opacity=".95">perdem o FUST até dez/2027</text>
+<text x="18" y="94" fill="#fff" font-size="12.5" opacity=".95">5 já encerraram em dez/2026</text>
+</svg>
+        <div class="pl-body">
+        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r="1.2" fill="#fff"/></svg></span><div><span class="pl-tema">Bloco 2 · FUST e internet</span><h3>Internet nas escolas que perdem o FUST</h3></div></div>
+        <p class="pl-why"><b>Por quê:</b> 16 escolas terminam os 24 meses de internet gratuita até dez/2027, e todas planejaram R$ 0,00 de internet no PIEC 2027. Depois do prazo, ficam só com o link da Prefeitura.</p>
+        <ul class="pl-acoes"><li>Confirmar com Vivo, Claro e Unica a data real de fim de cada contrato.</li><li>Priorizar as 5 escolas da Vivo já encerradas: Aprendizes, Jucelino, Sinhazinha, Izilda e Juracy.</li><li>Definir a solução por escola: Conecta Servidor, reforço do link da Prefeitura ou internet com recurso do PDDE.</li><li>Referência de custo do simulador: cerca de R$ 98,7 mil por ano para 26 escolas.</li></ul>
+        <div class="pl-eq"><b>Equipes envolvidas</b><div><span>SITEC</span><span>SEMED</span><span>Gestores das unidades</span><span>Operadoras (Vivo, Claro, Unica)</span></div></div>
+        <dl class="pl-meta"><div><dt>Quando</dt><dd>Jan/2027 (Vivo e Aprender Conectado); ago–nov/2027 (Claro)</dd></div><div><dt>Indicador</dt><dd>Nenhuma escola sem segundo link após o fim do FUST</dd></div></dl>
+        </div>
+      </article>
+      <article class="pc-pl" style="--plc:#04732A" id="plan-bloco-3" data-embeddable>
+        <svg class="pl-hero" viewBox="0 0 400 118" preserveAspectRatio="xMidYMid slice" role="img" aria-label="R$ 177 mil nas 52 unidades custeio R$ 121 mil · capital R$ 56 mil">
+<defs><linearGradient id="plg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#04732A"/><stop offset="1" stop-color="#0B4F2C"/></linearGradient></defs>
+<rect width="400" height="118" fill="url(#plg3)"/>
+<circle cx="330" cy="58" r="74" fill="#fff" opacity=".07"/><circle cx="388" cy="6" r="34" fill="#fff" opacity=".06"/><circle cx="250" cy="120" r="30" fill="#F0BA1C" opacity=".18"/>
+<g fill="#fff" opacity=".18"><circle cx="20" cy="104" r="2"/><circle cx="32" cy="104" r="2"/><circle cx="44" cy="104" r="2"/><circle cx="20" cy="112" r="2"/><circle cx="32" cy="112" r="2"/><circle cx="44" cy="112" r="2"/></g>
+<g transform="translate(290,14) scale(3.7)" opacity="1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c0-1.2-1.2-2-2.8-2s-2.8.8-2.8 2.1c0 1.4 1.4 1.8 2.8 2.1s2.8.8 2.8 2.2-1.2 2.2-2.8 2.2-2.8-.8-2.8-2M12 5.5v1.7M12 16.8v1.7"/></g><g transform="translate(252,60) scale(1.3)" opacity="0.85" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 10l9-6 9 6"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/><path d="M12 4V1.5l3 1-3 1"/></g><g transform="translate(252,18) scale(1.1)" opacity="0.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c0-1.2-1.2-2-2.8-2s-2.8.8-2.8 2.1c0 1.4 1.4 1.8 2.8 2.1s2.8.8 2.8 2.2-1.2 2.2-2.8 2.2-2.8-.8-2.8-2M12 5.5v1.7M12 16.8v1.7"/></g>
+<rect x="18" y="16" width="34" height="4" rx="2" fill="#F0BA1C"/>
+<text x="18" y="58" fill="#fff" font-size="32" font-weight="800">R$ 177 mil</text>
+<text x="18" y="78" fill="#fff" font-size="12.5" opacity=".95">nas 52 unidades</text>
+<text x="18" y="94" fill="#fff" font-size="12.5" opacity=".95">custeio R$ 121 mil · capital R$ 56 mil</text>
+</svg>
+        <div class="pl-body">
+        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M14.8 9.2c0-1.2-1.2-2-2.8-2s-2.8.8-2.8 2.1c0 1.4 1.4 1.8 2.8 2.1s2.8.8 2.8 2.2-1.2 2.2-2.8 2.2-2.8-.8-2.8-2M12 5.5v1.7M12 16.8v1.7"/></svg></span><div><span class="pl-tema">Bloco 3 · PDDE – recurso na escola</span><h3>Execução do PIEC 2027</h3></div></div>
+        <p class="pl-why"><b>Por quê:</b> O PIEC 2027 soma R$ 177.069: R$ 93.048 de internet, R$ 27.736 de instalação e manutenção e R$ 56.285 de equipamentos. O PAF está em análise no MEC e 6 escolas já atendidas na prática não foram atualizadas.</p>
+        <ul class="pl-acoes"><li>Acompanhar a análise dos PAF no MEC e a liberação para as escolas.</li><li>Rever a internet do PIEC nas escolas que já têm FUST até 2028: até R$ 13,8 mil podem ir para outra necessidade.</li><li>Orientar a reprogramação do saldo de 2026 (capital, custeio e rendimento) com a Prestação de Contas.</li><li>Validar orçamentos e itens no padrão da ata (UniFi).</li></ul>
+        <div class="pl-eq"><b>Equipes envolvidas</b><div><span>Gestores e Conselhos Escolares</span><span>SEMED – Prestação de Contas</span><span>SITEC</span></div></div>
+        <dl class="pl-meta"><div><dt>Quando</dt><dd>1º semestre de 2027</dd></div><div><dt>Indicador</dt><dd>Recurso executado sem sobreposição de internet</dd></div></dl>
+        </div>
+      </article>
+      <article class="pc-pl" style="--plc:#6AA72D" id="plan-bloco-4" data-embeddable>
+        <svg class="pl-hero" viewBox="0 0 400 118" preserveAspectRatio="xMidYMid slice" role="img" aria-label="20 unidades aguardando infraestrutura de rede UniFi: de 19,6% para 50%">
+<defs><linearGradient id="plg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#6AA72D"/><stop offset="1" stop-color="#0B4F2C"/></linearGradient></defs>
+<rect width="400" height="118" fill="url(#plg4)"/>
+<circle cx="330" cy="58" r="74" fill="#fff" opacity=".07"/><circle cx="388" cy="6" r="34" fill="#fff" opacity=".06"/><circle cx="250" cy="120" r="30" fill="#F0BA1C" opacity=".18"/>
+<g fill="#fff" opacity=".18"><circle cx="20" cy="104" r="2"/><circle cx="32" cy="104" r="2"/><circle cx="44" cy="104" r="2"/><circle cx="20" cy="112" r="2"/><circle cx="32" cy="112" r="2"/><circle cx="44" cy="112" r="2"/></g>
+<g transform="translate(290,14) scale(3.7)" opacity="1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="9" y="2.5" width="6" height="5" rx="1"/><rect x="2.5" y="16.5" width="6" height="5" rx="1"/><rect x="15.5" y="16.5" width="6" height="5" rx="1"/><path d="M12 7.5v4.5M5.5 16.5V12h13v4.5"/></g><g transform="translate(252,18) scale(1.3)" opacity="0.85" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r="1.2" fill="#fff"/></g><g transform="translate(252,66) scale(1.3)" opacity="0.75" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g>
+<rect x="18" y="16" width="34" height="4" rx="2" fill="#F0BA1C"/>
+<text x="18" y="58" fill="#fff" font-size="32" font-weight="800">20 unidades</text>
+<text x="18" y="78" fill="#fff" font-size="12.5" opacity=".95">aguardando infraestrutura de rede</text>
+<text x="18" y="94" fill="#fff" font-size="12.5" opacity=".95">UniFi: de 19,6% para 50%</text>
+</svg>
+        <div class="pl-body">
+        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="9" y="2.5" width="6" height="5" rx="1"/><rect x="2.5" y="16.5" width="6" height="5" rx="1"/><rect x="15.5" y="16.5" width="6" height="5" rx="1"/><path d="M12 7.5v4.5M5.5 16.5V12h13v4.5"/></svg></span><div><span class="pl-tema">Bloco 4 · Rede das unidades</span><h3>Concluir a expansão de rede do PIEC</h3></div></div>
+        <p class="pl-why"><b>Por quê:</b> Das 31 unidades da expansão, 11 estão instaladas, 14 compradas aguardando instalação, 2 aguardando entrega, 1 aguardando a compra do custeio e 3 sem validação (Walter Ferreira, Juracy e José Garcia).</p>
+        <ul class="pl-acoes"><li>Fechar a validação de fornecedores e valores das 3 unidades pendentes.</li><li>Cronograma de instalação das 14 unidades com itens comprados.</li><li>Conferir a entrega dos itens na EMEI Antônia e na Escola José Carneiro.</li><li>Cadastrar cada unidade instalada na UniFi Site Manager.</li></ul>
+        <div class="pl-eq"><b>Equipes envolvidas</b><div><span>SITEC – Coord. de Educação Digital</span><span>SITEC-GOST</span><span>Manutenção escolar</span><span>Gestores das unidades</span></div></div>
+        <dl class="pl-meta"><div><dt>Quando</dt><dd>Fev a jun/2027</dd></div><div><dt>Indicador</dt><dd>Cobertura gerenciada de 19,6% para 50% das unidades</dd></div></dl>
+        </div>
+      </article>
+      <article class="pc-pl" style="--plc:#2A9D8F" id="plan-bloco-5" data-embeddable>
+        <svg class="pl-hero" viewBox="0 0 400 118" preserveAspectRatio="xMidYMid slice" role="img" aria-label="16 escolas aguardando a instalação do FUST E.M. Elias ainda não contemplada">
+<defs><linearGradient id="plg5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A9D8F"/><stop offset="1" stop-color="#0B4F2C"/></linearGradient></defs>
+<rect width="400" height="118" fill="url(#plg5)"/>
+<circle cx="330" cy="58" r="74" fill="#fff" opacity=".07"/><circle cx="388" cy="6" r="34" fill="#fff" opacity=".06"/><circle cx="250" cy="120" r="30" fill="#F0BA1C" opacity=".18"/>
+<g fill="#fff" opacity=".18"><circle cx="20" cy="104" r="2"/><circle cx="32" cy="104" r="2"/><circle cx="44" cy="104" r="2"/><circle cx="20" cy="112" r="2"/><circle cx="32" cy="112" r="2"/><circle cx="44" cy="112" r="2"/></g>
+<g transform="translate(290,14) scale(3.7)" opacity="1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 10v11M8.5 21h7"/><circle cx="12" cy="8" r="2"/><path d="M7.8 3.8a6 6 0 0 0 0 8.4M16.2 3.8a6 6 0 0 1 0 8.4M5 1.5a9.5 9.5 0 0 0 0 13M19 1.5a9.5 9.5 0 0 1 0 13"/></g><g transform="translate(252,64) scale(1.3)" opacity="0.85" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g><g transform="translate(252,16) scale(1.3)" opacity="0.7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 10l9-6 9 6"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/><path d="M12 4V1.5l3 1-3 1"/></g>
+<rect x="18" y="16" width="34" height="4" rx="2" fill="#F0BA1C"/>
+<text x="18" y="58" fill="#fff" font-size="32" font-weight="800">16 escolas</text>
+<text x="18" y="78" fill="#fff" font-size="12.5" opacity=".95">aguardando a instalação do FUST</text>
+<text x="18" y="94" fill="#fff" font-size="12.5" opacity=".95">E.M. Elias ainda não contemplada</text>
+</svg>
+        <div class="pl-body">
+        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 10v11M8.5 21h7"/><circle cx="12" cy="8" r="2"/><path d="M7.8 3.8a6 6 0 0 0 0 8.4M16.2 3.8a6 6 0 0 1 0 8.4M5 1.5a9.5 9.5 0 0 0 0 13M19 1.5a9.5 9.5 0 0 1 0 13"/></svg></span><div><span class="pl-tema">Bloco 5 · FUST e internet</span><h3>FUST 2025 e escolas aguardando</h3></div></div>
+        <p class="pl-why"><b>Por quê:</b> Quando a operadora chega, a SITEC precisa articular a distribuição da rede com a empresa e registrar a data de instalação para acompanhar os 24 meses.</p>
+        <ul class="pl-acoes"><li>Acompanhar com as operadoras o cronograma de cada escola aguardando.</li><li>Enviar a planta das unidades e acompanhar a visita técnica e a proposta de rede.</li><li>Registrar a data de instalação para calcular o fim dos 24 meses.</li><li>Atualizar o painel e a planilha a cada nova instalação.</li></ul>
+        <div class="pl-eq"><b>Equipes envolvidas</b><div><span>SITEC</span><span>SEMED</span><span>Operadoras</span><span>Gestores das unidades</span></div></div>
+        <dl class="pl-meta"><div><dt>Quando</dt><dd>Ao longo de 2027</dd></div><div><dt>Indicador</dt><dd>Escolas aguardando instaladas e com data registrada</dd></div></dl>
+        </div>
+      </article>
+      <article class="pc-pl" style="--plc:#E07A1F" id="plan-bloco-6" data-embeddable>
+        <svg class="pl-hero" viewBox="0 0 400 118" preserveAspectRatio="xMidYMid slice" role="img" aria-label="20 de 56 unidades: internet só às vezes 9 sem Wi-Fi nas salas">
+<defs><linearGradient id="plg6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E07A1F"/><stop offset="1" stop-color="#0B4F2C"/></linearGradient></defs>
+<rect width="400" height="118" fill="url(#plg6)"/>
+<circle cx="330" cy="58" r="74" fill="#fff" opacity=".07"/><circle cx="388" cy="6" r="34" fill="#fff" opacity=".06"/><circle cx="250" cy="120" r="30" fill="#F0BA1C" opacity=".18"/>
+<g fill="#fff" opacity=".18"><circle cx="20" cy="104" r="2"/><circle cx="32" cy="104" r="2"/><circle cx="44" cy="104" r="2"/><circle cx="20" cy="112" r="2"/><circle cx="32" cy="112" r="2"/><circle cx="44" cy="112" r="2"/></g>
+<g transform="translate(290,14) scale(3.7)" opacity="1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 20V16M9 20v-7M14 20V9M19 20V4"/></g><g transform="translate(252,18) scale(1.3)" opacity="0.85" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r="1.2" fill="#fff"/></g><g transform="translate(252,66) scale(1.3)" opacity="0.7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 10l9-6 9 6"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/><path d="M12 4V1.5l3 1-3 1"/></g>
+<rect x="18" y="16" width="34" height="4" rx="2" fill="#F0BA1C"/>
+<text x="18" y="58" fill="#fff" font-size="32" font-weight="800">20 de 56</text>
+<text x="18" y="78" fill="#fff" font-size="12.5" opacity=".95">unidades: internet só às vezes</text>
+<text x="18" y="94" fill="#fff" font-size="12.5" opacity=".95">9 sem Wi-Fi nas salas</text>
+</svg>
+        <div class="pl-body">
+        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M4 20V16M9 20v-7M14 20V9M19 20V4"/></svg></span><div><span class="pl-tema">Bloco 6 · Levantamento das unidades</span><h3>Qualidade da internet e Wi-Fi nas salas</h3></div></div>
+        <p class="pl-why"><b>Por quê:</b> No levantamento, 20 das 56 unidades disseram que a internet atende só às vezes, 35 têm Wi-Fi em parte das salas e 9 em nenhuma. 6 pediram link e Wi-Fi juntos e 3 precisam de mais internet.</p>
+        <ul class="pl-acoes"><li>Medir a velocidade do link da Prefeitura em cada unidade.</li><li>Priorizar as unidades sem Wi-Fi nas salas na próxima fase de expansão.</li><li>Levantar quanto cada escola já paga de internet pelo PDDE.</li><li>Novo levantamento a cada semestre.</li></ul>
+        <div class="pl-eq"><b>Equipes envolvidas</b><div><span>SITEC</span><span>SITEC-GOST</span><span>Gestores das unidades</span></div></div>
+        <dl class="pl-meta"><div><dt>Quando</dt><dd>1º trimestre (medição) e 2º semestre (nova fase)</dd></div><div><dt>Indicador</dt><dd>Menos unidades com "às vezes" no próximo levantamento</dd></div></dl>
+        </div>
+      </article>
+      <article class="pc-pl" style="--plc:#3D85C6" id="plan-bloco-7" data-embeddable>
+        <svg class="pl-hero" viewBox="0 0 400 118" preserveAspectRatio="xMidYMid slice" role="img" aria-label="5.300 Chromebooks na rede 8.117 contas suspensas">
+<defs><linearGradient id="plg7" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3D85C6"/><stop offset="1" stop-color="#0B4F2C"/></linearGradient></defs>
+<rect width="400" height="118" fill="url(#plg7)"/>
+<circle cx="330" cy="58" r="74" fill="#fff" opacity=".07"/><circle cx="388" cy="6" r="34" fill="#fff" opacity=".06"/><circle cx="250" cy="120" r="30" fill="#F0BA1C" opacity=".18"/>
+<g fill="#fff" opacity=".18"><circle cx="20" cy="104" r="2"/><circle cx="32" cy="104" r="2"/><circle cx="44" cy="104" r="2"/><circle cx="20" cy="112" r="2"/><circle cx="32" cy="112" r="2"/><circle cx="44" cy="112" r="2"/></g>
+<g transform="translate(290,14) scale(3.7)" opacity="1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/><path d="M9.5 10l1.8 1.8 3.4-3.4"/></g><g transform="translate(252,16) scale(1.3)" opacity="0.85" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2.5l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10v-6z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></g><g transform="translate(252,66) scale(1.2)" opacity="0.75" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g>
+<rect x="18" y="16" width="34" height="4" rx="2" fill="#F0BA1C"/>
+<text x="18" y="58" fill="#fff" font-size="32" font-weight="800">5.300</text>
+<text x="18" y="78" fill="#fff" font-size="12.5" opacity=".95">Chromebooks na rede</text>
+<text x="18" y="94" fill="#fff" font-size="12.5" opacity=".95">8.117 contas suspensas</text>
+</svg>
+        <div class="pl-body">
+        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/><path d="M9.5 10l1.8 1.8 3.4-3.4"/></svg></span><div><span class="pl-tema">Bloco 7 · Equipamentos e segurança</span><h3>Chromebooks e contas do Google Workspace</h3></div></div>
+        <p class="pl-why"><b>Por quê:</b> A rede tem 5.300 Chromebooks e 46 gabinetes ociosos. No Workspace são 40.556 contas ativas, mas cerca de 2.344 pessoas entram por mês e 143.600 arquivos estão compartilhados fora da rede.</p>
+        <ul class="pl-acoes"><li>Auditoria de contas: suspender contas sem uso, de ex-alunos e de servidores desligados.</li><li>Revisar as políticas das contas de alunos (compartilhamento externo, SafeSearch, YouTube restrito).</li><li>Redistribuir os gabinetes ociosos.</li><li>Ligar na rede os Chromebooks desatualizados e conferir os que não recebem as políticas.</li></ul>
+        <div class="pl-eq"><b>Equipes envolvidas</b><div><span>SITEC – Admin Google</span><span>SEMED</span><span>Gestores das unidades</span></div></div>
+        <dl class="pl-meta"><div><dt>Quando</dt><dd>Jan/fev (antes do ano letivo)</dd></div><div><dt>Indicador</dt><dd>Menos contas sem uso e menos arquivos expostos</dd></div></dl>
+        </div>
+      </article>
+      <article class="pc-pl" style="--plc:#7B4FA0" id="plan-bloco-8" data-embeddable>
+        <svg class="pl-hero" viewBox="0 0 400 118" preserveAspectRatio="xMidYMid slice" role="img" aria-label="48% dos professores entraram na conta Google no último mês">
+<defs><linearGradient id="plg8" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7B4FA0"/><stop offset="1" stop-color="#0B4F2C"/></linearGradient></defs>
+<rect width="400" height="118" fill="url(#plg8)"/>
+<circle cx="330" cy="58" r="74" fill="#fff" opacity=".07"/><circle cx="388" cy="6" r="34" fill="#fff" opacity=".06"/><circle cx="250" cy="120" r="30" fill="#F0BA1C" opacity=".18"/>
+<g fill="#fff" opacity=".18"><circle cx="20" cy="104" r="2"/><circle cx="32" cy="104" r="2"/><circle cx="44" cy="104" r="2"/><circle cx="20" cy="112" r="2"/><circle cx="32" cy="112" r="2"/><circle cx="44" cy="112" r="2"/></g>
+<g transform="translate(290,14) scale(3.7)" opacity="1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.4 2.7 3 6 3s6-1.6 6-3v-5"/><path d="M22 9v5"/></g><g transform="translate(252,62) scale(1.3)" opacity="0.85" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M8 20l4-4 4 4"/><path d="M7 9h6M7 12h4"/></g><g transform="translate(252,16) scale(1.2)" opacity="0.7" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/><path d="M9.5 10l1.8 1.8 3.4-3.4"/></g>
+<rect x="18" y="16" width="34" height="4" rx="2" fill="#F0BA1C"/>
+<text x="18" y="58" fill="#fff" font-size="32" font-weight="800">48%</text>
+<text x="18" y="78" fill="#fff" font-size="12.5" opacity=".95">dos professores entraram na</text>
+<text x="18" y="94" fill="#fff" font-size="12.5" opacity=".95">conta Google no último mês</text>
+</svg>
+        <div class="pl-body">
+        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.4 2.7 3 6 3s6-1.6 6-3v-5"/><path d="M22 9v5"/></svg></span><div><span class="pl-tema">Bloco 8 · Formação de professores</span><h3>Formação para uso de tecnologia</h3></div></div>
+        <p class="pl-why"><b>Por quê:</b> O uso dos Chromebooks vai de menos de 10% a mais de 85% entre as escolas. O Sala de Aula tem cerca de 125 usuários por semana, e só 409 das 48.673 contas usaram o Gemini em 90 dias.</p>
+        <ul class="pl-acoes"><li>Formar primeiro os pontos focais das unidades (bloco 9), que replicam na escola.</li><li>Trilha em Chromebook, Sala de Aula, Gemini, NotebookLM, Documentos, Planilhas e Apresentações.</li><li>Começar pelas escolas que menos usam os laboratórios móveis.</li><li>Certificação pela Escola de Qualificação Professor Jaime Ferreira.</li></ul>
+        <div class="pl-eq"><b>Equipes envolvidas</b><div><span>SITEC</span><span>SEMED – Formação Continuada</span><span>Escola de Qualificação Prof. Jaime Ferreira</span><span>Pontos focais</span></div></div>
+        <dl class="pl-meta"><div><dt>Quando</dt><dd>Fev a nov/2027, por etapas</dd></div><div><dt>Indicador</dt><dd>Mais escolas usando os Chromebooks e mais professores ativos</dd></div></dl>
+        </div>
+      </article>
+      <article class="pc-pl" style="--plc:#5E35B1" id="plan-bloco-9" data-embeddable>
+        <svg class="pl-hero" viewBox="0 0 400 118" preserveAspectRatio="xMidYMid slice" role="img" aria-label="1 por unidade ponto focal ligado à SITEC apoio aos professores no dia a dia">
+<defs><linearGradient id="plg9" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5E35B1"/><stop offset="1" stop-color="#0B4F2C"/></linearGradient></defs>
+<rect width="400" height="118" fill="url(#plg9)"/>
+<circle cx="330" cy="58" r="74" fill="#fff" opacity=".07"/><circle cx="388" cy="6" r="34" fill="#fff" opacity=".06"/><circle cx="250" cy="120" r="30" fill="#F0BA1C" opacity=".18"/>
+<g fill="#fff" opacity=".18"><circle cx="20" cy="104" r="2"/><circle cx="32" cy="104" r="2"/><circle cx="44" cy="104" r="2"/><circle cx="20" cy="112" r="2"/><circle cx="32" cy="112" r="2"/><circle cx="44" cy="112" r="2"/></g>
+<g transform="translate(290,14) scale(3.7)" opacity="1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="7" r="3"/><path d="M6.5 20c0-3.2 2.5-5.6 5.5-5.6s5.5 2.4 5.5 5.6"/><circle cx="4.5" cy="10" r="1.8"/><circle cx="19.5" cy="10" r="1.8"/><path d="M2 17c.3-1.7 1.3-2.8 2.5-2.8M22 17c-.3-1.7-1.3-2.8-2.5-2.8"/></g><g transform="translate(252,62) scale(1.3)" opacity="0.85" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 10l9-6 9 6"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/><path d="M12 4V1.5l3 1-3 1"/></g><g transform="translate(252,18) scale(1.1)" opacity="0.6" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.3" r="1.2" fill="#fff"/></g>
+<rect x="18" y="16" width="34" height="4" rx="2" fill="#F0BA1C"/>
+<text x="18" y="58" fill="#fff" font-size="32" font-weight="800">1 por unidade</text>
+<text x="18" y="78" fill="#fff" font-size="12.5" opacity=".95">ponto focal ligado à SITEC</text>
+<text x="18" y="94" fill="#fff" font-size="12.5" opacity=".95">apoio aos professores no dia a dia</text>
+</svg>
+        <div class="pl-body">
+        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="7" r="3"/><path d="M6.5 20c0-3.2 2.5-5.6 5.5-5.6s5.5 2.4 5.5 5.6"/><circle cx="4.5" cy="10" r="1.8"/><circle cx="19.5" cy="10" r="1.8"/><path d="M2 17c.3-1.7 1.3-2.8 2.5-2.8M22 17c-.3-1.7-1.3-2.8-2.5-2.8"/></svg></span><div><span class="pl-tema">Bloco 9 · Rede de apoio nas escolas</span><h3>Ponto focal de tecnologia em cada unidade</h3></div></div>
+        <p class="pl-why"><b>Por quê:</b> O uso da tecnologia varia muito entre as escolas e hoje a SITEC atende cada demanda por chamado. Um ponto focal na unidade aproxima a escola da SITEC e apoia os professores.</p>
+        <ul class="pl-acoes"><li>Indicar um ponto focal em cada unidade (professor ou servidor), com aval da gestão.</li><li>Papel: apoiar no uso dos Chromebooks, do Sala de Aula e do Gemini, cuidar dos laboratórios móveis e abrir chamados no 1Doc.</li><li>Canal direto com a SITEC e encontros mensais.</li><li>Certificado e reconhecimento aos pontos focais.</li></ul>
+        <div class="pl-eq"><b>Equipes envolvidas</b><div><span>SITEC</span><span>Gestores das unidades</span><span>SEMED</span></div></div>
+        <dl class="pl-meta"><div><dt>Quando</dt><dd>Fev/2027 (indicação) e encontros mensais</dd></div><div><dt>Indicador</dt><dd>Ponto focal ativo em todas as unidades</dd></div></dl>
+        </div>
+      </article>
+      <article class="pc-pl" style="--plc:#F08A24" id="plan-bloco-10" data-embeddable>
+        <svg class="pl-hero" viewBox="0 0 400 118" preserveAspectRatio="xMidYMid slice" role="img" aria-label="3 escolas de tempo integral Ciências e Tecnologia no currículo">
+<defs><linearGradient id="plg10" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F08A24"/><stop offset="1" stop-color="#0B4F2C"/></linearGradient></defs>
+<rect width="400" height="118" fill="url(#plg10)"/>
+<circle cx="330" cy="58" r="74" fill="#fff" opacity=".07"/><circle cx="388" cy="6" r="34" fill="#fff" opacity=".06"/><circle cx="250" cy="120" r="30" fill="#F0BA1C" opacity=".18"/>
+<g fill="#fff" opacity=".18"><circle cx="20" cy="104" r="2"/><circle cx="32" cy="104" r="2"/><circle cx="44" cy="104" r="2"/><circle cx="20" cy="112" r="2"/><circle cx="32" cy="112" r="2"/><circle cx="44" cy="112" r="2"/></g>
+<g transform="translate(290,14) scale(3.7)" opacity="1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></g><g transform="translate(252,14) scale(1.3)" opacity="0.85" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></g><g transform="translate(252,64) scale(1.3)" opacity="0.8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 10l9-6 9 6"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-5h4v5"/><path d="M12 4V1.5l3 1-3 1"/></g>
+<rect x="18" y="16" width="34" height="4" rx="2" fill="#F0BA1C"/>
+<text x="18" y="58" fill="#fff" font-size="32" font-weight="800">3 escolas</text>
+<text x="18" y="78" fill="#fff" font-size="12.5" opacity=".95">de tempo integral</text>
+<text x="18" y="94" fill="#fff" font-size="12.5" opacity=".95">Ciências e Tecnologia no currículo</text>
+</svg>
+        <div class="pl-body">
+        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/></svg></span><div><span class="pl-tema">Bloco 10 · Currículo – tempo integral</span><h3>Tecnologia nas escolas de tempo integral</h3></div></div>
+        <p class="pl-why"><b>Por quê:</b> O componente Ciências e Tecnologia, do Núcleo Diversificado, trabalha pensamento computacional, cultura digital e educação midiática (Política de Educação Integral em Tempo Integral, item 10.2.1.4). Do 1º ao 5º ano, quem dá as aulas é o pedagogo; do 6º ao 9º, a tecnologia digital é transversal. A BNCC Computação (Resolução CNE/CEB nº 1/2022) é obrigatória da educação infantil ao ensino médio.</p><ul class="pl-un pl-ti"><li class="g"><b>E.M. José Botelho Pessoa</b><span>Zona rural · Agrupamento IV ao 5º ano · impressora 3D</span></li><li class="g"><b>E.M. Espírita André Luiz</b><span>Jardim das Oliveiras · 1º ao 5º ano · impressora 3D</span></li><li class="g"><b>E.M. Deoclides Alves dos Santos</b><span>Laboratório START (Governo de Goiás)</span></li></ul><div class="pl-cur"><div><b>2 aulas</b><span>por semana por turma, 1º ao 5º ano</span></div><div><b>80 h</b><span>por ano de Ciências e Tecnologia</span></div><div><b>6º ao 9º</b><span>tecnologia digital transversal</span></div></div>
+        <ul class="pl-acoes"><li>Formação dos professores dessas 3 unidades em BNCC Computação, com atividades plugadas e desplugadas.</li><li>Banco de atividades por ano, ligado às habilidades da BNCC Computação (EF01CO a EF05CO).</li><li>Usar os Chromebooks e as impressoras 3D (José Botelho e André Luiz) nas aulas.</li><li>Integrar com a robótica e o laboratório START da Deoclides.</li></ul>
+        <div class="pl-eq"><b>Equipes envolvidas</b><div><span>SEMED – Coordenação de Tempo Integral</span><span>SITEC</span><span>Pedagogos de Ciências e Tecnologia</span><span>Gestores das 3 escolas</span></div></div>
+        <dl class="pl-meta"><div><dt>Quando</dt><dd>Início do ano letivo e acompanhamento bimestral</dd></div><div><dt>Indicador</dt><dd>Professores das 3 escolas formados e aulas com tecnologia registradas</dd></div></dl>
+        </div>
+      </article>
+      <article class="pc-pl" style="--plc:#C2185B" id="plan-bloco-11" data-embeddable>
+        <svg class="pl-hero" viewBox="0 0 400 118" preserveAspectRatio="xMidYMid slice" role="img" aria-label="10 unidades com movimento em robótica formação com o professor Murilo">
+<defs><linearGradient id="plg11" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C2185B"/><stop offset="1" stop-color="#0B4F2C"/></linearGradient></defs>
+<rect width="400" height="118" fill="url(#plg11)"/>
+<circle cx="330" cy="58" r="74" fill="#fff" opacity=".07"/><circle cx="388" cy="6" r="34" fill="#fff" opacity=".06"/><circle cx="250" cy="120" r="30" fill="#F0BA1C" opacity=".18"/>
+<g fill="#fff" opacity=".18"><circle cx="20" cy="104" r="2"/><circle cx="32" cy="104" r="2"/><circle cx="44" cy="104" r="2"/><circle cx="20" cy="112" r="2"/><circle cx="32" cy="112" r="2"/><circle cx="44" cy="112" r="2"/></g>
+<g transform="translate(290,14) scale(3.7)" opacity="1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><circle cx="9.3" cy="13" r="1.3" fill="#fff"/><circle cx="14.7" cy="13" r="1.3" fill="#fff"/><path d="M9.5 16.5h5M2.5 12v3M21.5 12v3"/></g><g transform="translate(252,16) scale(1.3)" opacity="0.85" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></g><g transform="translate(252,66) scale(1.3)" opacity="0.75" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></g>
+<rect x="18" y="16" width="34" height="4" rx="2" fill="#F0BA1C"/>
+<text x="18" y="58" fill="#fff" font-size="32" font-weight="800">10 unidades</text>
+<text x="18" y="78" fill="#fff" font-size="12.5" opacity=".95">com movimento em robótica</text>
+<text x="18" y="94" fill="#fff" font-size="12.5" opacity=".95">formação com o professor Murilo</text>
+</svg>
+        <div class="pl-body">
+        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M12 4.5V8"/><circle cx="12" cy="3.5" r="1.2"/><circle cx="9.3" cy="13" r="1.3" fill="#fff"/><circle cx="14.7" cy="13" r="1.3" fill="#fff"/><path d="M9.5 16.5h5M2.5 12v3M21.5 12v3"/></svg></span><div><span class="pl-tema">Bloco 11 · Inovação pedagógica</span><h3>Robótica educacional e cultura maker</h3></div></div>
+        <p class="pl-why"><b>Por quê:</b> Algumas unidades receberam kits de robótica e parte dos professores fez os Módulos 1 e 2 da formação em Robótica Educacional com o professor Murilo, da Escola Izabel de Matos, que tem experiência em robótica e em formação de professores. Ainda faltam kits em algumas escolas e professor em outras.</p><ul class="pl-un"><li class="g"><b>Maria Faleiro</b><span>Laboratório com kits, equipe e professor</span></li><li class="g"><b>Vovó Dulce</b><span>Kits e professor</span></li><li class="g"><b>João Pereira</b><span>Kits e professor</span></li><li class="g"><b>Deoclides</b><span>START – parceria com o Governo de Goiás</span></li><li class="b"><b>Luzia Maria</b><span>Projeto da UFG + Ciência na Escola / LED EJA</span></li><li class="y"><b>Senador Canedo</b><span>Tem kits, está sem professor</span></li><li class="y"><b>Abdon Ferreira</b><span>Tem kits, a professora entregou as aulas</span></li><li class="o"><b>José Botelho</b><span>Tempo integral, 1 impressora 3D, faltam kits</span></li><li class="o"><b>André Luiz</b><span>Tempo integral, 1 impressora 3D, faltam kits</span></li><li class="o"><b>Izabel de Matos</b><span>Sem kits; unidade do professor Murilo</span></li></ul><p class="pl-leg"><i class="g"></i>funcionando <i class="b"></i>projeto parceiro <i class="y"></i>falta professor <i class="o"></i>faltam kits</p>
+        <ul class="pl-acoes"><li>Continuar a formação com o professor Murilo: novos módulos e novos professores.</li><li>Garantir professor nas unidades com kits e sem professor (Senador Canedo e Abdon Ferreira).</li><li>Kits para José Botelho, André Luiz e Izabel de Matos.</li><li>Estudo de viabilidade da robótica como componente curricular (modelo do Estado, 6º ao 9º), com SEMED, CME e Prefeito. Estimativa inicial: cerca de R$ 150 mil por laboratório.</li><li>Mostrar os projetos na Feira de Ciências e na Feira da Primavera.</li></ul>
+        <div class="pl-eq"><b>Equipes envolvidas</b><div><span>Prof. Murilo – Escola Izabel de Matos</span><span>SITEC – parceria START</span><span>Governo de Goiás</span><span>SEMED – Projetos Educacionais</span><span>Professores das 10 unidades</span></div></div>
+        <dl class="pl-meta"><div><dt>Quando</dt><dd>1º semestre (formação e kits) e 2º semestre (feiras e estudo curricular)</dd></div><div><dt>Indicador</dt><dd>Unidades com kits, professor e projetos apresentados</dd></div></dl>
+        </div>
+      </article>
+      <article class="pc-pl" style="--plc:#00897B" id="plan-bloco-12" data-embeddable>
+        <svg class="pl-hero" viewBox="0 0 400 118" preserveAspectRatio="xMidYMid slice" role="img" aria-label="8 escolas com EJA no município 627 estudantes (nov/2024)">
+<defs><linearGradient id="plg12" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#00897B"/><stop offset="1" stop-color="#0B4F2C"/></linearGradient></defs>
+<rect width="400" height="118" fill="url(#plg12)"/>
+<circle cx="330" cy="58" r="74" fill="#fff" opacity=".07"/><circle cx="388" cy="6" r="34" fill="#fff" opacity=".06"/><circle cx="250" cy="120" r="30" fill="#F0BA1C" opacity=".18"/>
+<g fill="#fff" opacity=".18"><circle cx="20" cy="104" r="2"/><circle cx="32" cy="104" r="2"/><circle cx="44" cy="104" r="2"/><circle cx="20" cy="112" r="2"/><circle cx="32" cy="112" r="2"/><circle cx="44" cy="112" r="2"/></g>
+<g transform="translate(290,14) scale(3.7)" opacity="1" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><rect x="4" y="4.5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/><path d="M9.5 10l1.8 1.8 3.4-3.4"/></g><g transform="translate(252,16) scale(1.3)" opacity="0.85" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></g><g transform="translate(252,66) scale(1.3)" opacity="0.75" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><circle cx="12" cy="7" r="3"/><path d="M6.5 20c0-3.2 2.5-5.6 5.5-5.6s5.5 2.4 5.5 5.6"/><circle cx="4.5" cy="10" r="1.8"/><circle cx="19.5" cy="10" r="1.8"/><path d="M2 17c.3-1.7 1.3-2.8 2.5-2.8M22 17c-.3-1.7-1.3-2.8-2.5-2.8"/></g>
+<rect x="18" y="16" width="34" height="4" rx="2" fill="#F0BA1C"/>
+<text x="18" y="58" fill="#fff" font-size="32" font-weight="800">8 escolas</text>
+<text x="18" y="78" fill="#fff" font-size="12.5" opacity=".95">com EJA no município</text>
+<text x="18" y="94" fill="#fff" font-size="12.5" opacity=".95">627 estudantes (nov/2024)</text>
+</svg>
+        <div class="pl-body">
+        <div class="pl-top"><span class="pl-ic"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1z"/><path d="M12 6v14"/></svg></span><div><span class="pl-tema">Bloco 12 · Educação de Jovens e Adultos</span><h3>EJA Tecnológico</h3></div></div>
+        <p class="pl-why"><b>Por quê:</b> A rede tem 8 escolas com EJA (627 estudantes em nov/2024, conforme a Política de Educação Integral). A Escola Luzia Maria já tem o Projeto da UFG + Ciência na Escola / LED EJA. Jovens e adultos precisam do digital para o trabalho, os serviços públicos e os estudos.</p>
+        <ul class="pl-acoes"><li>Mapear as 8 escolas: Chromebooks, internet à noite e professores.</li><li>Trilha EJA Tecnológico: letramento digital, gov.br e serviços online, segurança digital, IA no dia a dia e currículo para emprego.</li><li>Levar a experiência da Luzia Maria (UFG / LED EJA) para as outras unidades.</li><li>Conta Google para os estudantes da EJA usarem os Chromebooks à noite.</li></ul>
+        <div class="pl-eq"><b>Equipes envolvidas</b><div><span>SEMED – Gerência do Ensino Fundamental e EJA</span><span>SITEC</span><span>UFG – Ciência na Escola</span><span>Professores da EJA</span></div></div>
+        <dl class="pl-meta"><div><dt>Quando</dt><dd>1º semestre (mapeamento) e 2º semestre (oficinas)</dd></div><div><dt>Indicador</dt><dd>Estudantes da EJA com certificado de letramento digital</dd></div></dl>
+        </div>
       </article>
       </div>
       <section class="pc-card" id="plan-linha">
         <h2>Linha do tempo de 2027</h2>
         <div class="pc-tl">
-          <div><b>1º trimestre</b><ul><li>Formação do sistema IPM no recesso (até 15/01)</li><li>Fim do FUST da Vivo (5 escolas) e do Aprender Conectado (Jaime, Dartnis, Marcos Antônio)</li><li>Confirmar datas com as operadoras</li><li>Auditoria de contas e Chromebooks antes do ano letivo</li><li>Medir o link da Prefeitura nas unidades</li></ul></div>
-          <div><b>2º trimestre</b><ul><li>Liberação e execução do PIEC 2027</li><li>Instalação da expansão de rede (14 unidades compradas)</li><li>Implantação do IPM nas escolas</li><li>Mapeamento da robótica e início da formação de professores</li></ul></div>
-          <div><b>3º trimestre</b><ul><li>Fim do FUST: Celina (ago) e José Garcia (set)</li><li>Novo levantamento de internet e Wi-Fi</li><li>Oficinas de robótica no tempo integral</li></ul></div>
-          <div><b>4º trimestre</b><ul><li>Fim do FUST: Antônio Evaristo, Thays, Senador Canedo, Dr. José Carneiro, Benedito e Aracy (out–nov)</li><li>Planejamento do PAF 2028</li><li>Balanço da formação e dos pontos focais</li></ul></div>
+          <div><b>1º trimestre</b><ul><li>Formação do sistema IPM no recesso (até 15/01)</li><li>Fim do FUST da Vivo (5 escolas) e do Aprender Conectado (Jaime, Dartnis, Marcos Antônio)</li><li>Indicação dos pontos focais</li><li>Formação dos professores do tempo integral no início do ano letivo</li><li>Auditoria de contas e Chromebooks</li></ul></div>
+          <div><b>2º trimestre</b><ul><li>Liberação e execução do PIEC 2027</li><li>Instalação da expansão de rede (14 unidades)</li><li>Implantação do IPM nas escolas</li><li>Formação em robótica com o professor Murilo</li><li>Mapeamento da EJA Tecnológico</li></ul></div>
+          <div><b>3º trimestre</b><ul><li>Fim do FUST: Celina (ago) e José Garcia (set)</li><li>Oficinas da EJA Tecnológico</li><li>Feira de Ciências e Feira da Primavera</li><li>Novo levantamento de internet e Wi-Fi</li></ul></div>
+          <div><b>4º trimestre</b><ul><li>Fim do FUST: Antônio Evaristo, Thays, Senador Canedo, Dr. José Carneiro, Benedito e Aracy</li><li>Estudo da robótica como componente curricular</li><li>Planejamento do PAF 2028</li><li>Balanço da formação e dos pontos focais</li></ul></div>
         </div>
+        <p class="pc-foot" style="margin-top:10px">Referências: Política de Educação Integral em Tempo Integral (SEMED, 2025); BNCC Computação – Resolução CNE/CEB nº 1/2022; Projeto Laboratório de Robótica e Cultura Maker (SITEC); levantamentos deste painel.</p>
       </section>
     </section>
   </section>
